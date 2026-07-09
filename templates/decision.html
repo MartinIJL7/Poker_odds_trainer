@@ -9,14 +9,25 @@
     <div class="container mt-4">
         <h2>🧠 Режим: ВЫГОДНО ЛИ КОЛЛИРОВАТЬ?</h2>
         <div class="card bg-secondary p-3 mt-3">
-            <p class="h4">Ставка оппонента {{ question.bet }}%, у вас {{ question.draw_name }}. Коллировать?</p>
+            <!-- Две строки с выделением -->
+            <p class="h4">
+                <span class="badge bg-danger">Ставка оппонента</span>
+                <span class="fw-bold text-warning">{{ question.bet }}%</span>
+            </p>
+            <p class="h4">
+                <span class="badge bg-primary">Ваша комбинация</span>
+                <span class="fw-bold text-info">{{ question.draw_name }}</span>
+            </p>
+            <hr class="border-light">
+            <p class="h5">Коллировать? 🤔</p>
+
             <form method="post">
                 <input type="hidden" name="correct_call" value="{{ question.correct_call }}">
                 <input type="hidden" name="pot_odds" value="{{ question.pot_odds }}">
                 <input type="hidden" name="draw_pct" value="{{ question.draw_pct }}">
                 <div class="mb-3">
-                    <button type="submit" name="call" value="yes" class="btn btn-success me-2">Да</button>
-                    <button type="submit" name="call" value="no" class="btn btn-danger">Нет</button>
+                    <button type="submit" name="call" value="yes" class="btn btn-success me-2">Да ✅</button>
+                    <button type="submit" name="call" value="no" class="btn btn-danger">Нет ❌</button>
                 </div>
                 <a href="/" class="btn btn-outline-light">В меню</a>
             </form>
