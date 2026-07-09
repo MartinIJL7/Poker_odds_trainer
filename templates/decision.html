@@ -2,42 +2,75 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Решение о колле</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .btn-lg-custom {
+            font-size: 1.5rem;
+            padding: 0.75rem 1.5rem;
+            min-width: 120px;
+        }
+        @media (max-width: 576px) {
+            .btn-lg-custom {
+                font-size: 1.3rem;
+                padding: 0.8rem;
+                min-width: 100%;
+                margin-bottom: 0.5rem;
+            }
+            .btn-group-mobile {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+        .badge-stat {
+            font-size: 1.2rem;
+        }
+        .fw-bold-text {
+            font-size: 1.8rem;
+        }
+        @media (max-width: 576px) {
+            .fw-bold-text {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
 </head>
 <body class="bg-dark text-light">
     <div class="container mt-4">
         <h2>🧠 Режим: ВЫГОДНО ЛИ КОЛЛИРОВАТЬ?</h2>
         <div class="card bg-secondary p-3 mt-3">
-            <!-- Две строки с выделением -->
-            <p class="h4">
-                <span class="badge bg-danger">Ставка оппонента</span>
-                <span class="fw-bold text-warning">{{ question.bet }}%</span>
-            </p>
-            <p class="h4">
-                <span class="badge bg-primary">Ваша комбинация</span>
-                <span class="fw-bold text-info">{{ question.draw_name }}</span>
-            </p>
-            <hr class="border-light">
-            <p class="h5">Коллировать? 🤔</p>
+            <div class="card-body">
+                <p class="h4">
+                    <span class="badge bg-danger">Ставка оппонента</span>
+                    <span class="fw-bold text-warning fw-bold-text">{{ question.bet }}%</span>
+                </p>
+                <p class="h4">
+                    <span class="badge bg-primary">Ваша комбинация</span>
+                    <span class="fw-bold text-info fw-bold-text">{{ question.draw_name }}</span>
+                </p>
+                <hr class="border-light">
+                <p class="h5">Коллировать? 🤔</p>
 
-            <form method="post">
-                <input type="hidden" name="correct_call" value="{{ question.correct_call }}">
-                <input type="hidden" name="pot_odds" value="{{ question.pot_odds }}">
-                <input type="hidden" name="draw_pct" value="{{ question.draw_pct }}">
-                <div class="mb-3">
-                    <button type="submit" name="call" value="yes" class="btn btn-success me-2">Да ✅</button>
-                    <button type="submit" name="call" value="no" class="btn btn-danger">Нет ❌</button>
-                </div>
-                <a href="/" class="btn btn-outline-light">В меню</a>
-            </form>
-            {% if message %}
-                <div class="alert alert-info mt-3">{{ message }}</div>
-            {% endif %}
+                <form method="post">
+                    <input type="hidden" name="correct_call" value="{{ question.correct_call }}">
+                    <input type="hidden" name="pot_odds" value="{{ question.pot_odds }}">
+                    <input type="hidden" name="draw_pct" value="{{ question.draw_pct }}">
+                    <div class="mb-3 btn-group-mobile">
+                        <button type="submit" name="call" value="yes" class="btn btn-success btn-lg-custom">Да ✅</button>
+                        <button type="submit" name="call" value="no" class="btn btn-danger btn-lg-custom">Нет ❌</button>
+                    </div>
+                    <a href="/" class="btn btn-outline-light btn-lg-custom w-100">В меню</a>
+                </form>
+                {% if message %}
+                    <div class="alert alert-info mt-3 fs-5">{{ message }}</div>
+                {% endif %}
+            </div>
         </div>
         <div class="mt-3">
             <h5>📊 Статистика:</h5>
-            <p>Всего: {{ stats.total }} | Верно: {{ stats.correct }} ({{ stats.correct_pct|round(1) }}%) | Ошибок: {{ stats.wrong }} ({{ stats.wrong_pct|round(1) }}%)</p>
+            <p class="fs-5">Всего: {{ stats.total }} | Верно: {{ stats.correct }} ({{ stats.correct_pct|round(1) }}%) | Ошибок: {{ stats.wrong }} ({{ stats.wrong_pct|round(1) }}%)</p>
         </div>
     </div>
 </body>
