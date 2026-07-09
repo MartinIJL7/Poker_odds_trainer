@@ -184,6 +184,18 @@ def decision():
                                   'correct_pct': cp, 'wrong_pct': wp},
                            message=message)
 
+@app.route('/reset_stats', methods=['POST'])
+def reset_stats():
+    # Очищаем всю статистику в сессии
+    if 'stats' in session:
+        session['stats'] = {
+            'pot_odds': {'total': 0, 'correct': 0},
+            'draws': {'total': 0, 'correct': 0},
+            'decision': {'total': 0, 'correct': 0}
+        }
+        session.modified = True
+    return redirect(url_for('index'))
+
 if __name__ == "__main__":
     import os
     port = int(os.environ.get("PORT", 5000))
