@@ -1,0 +1,20 @@
+# Виртуальное окружение
+venv/
+.env
+
+# Кеш Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Логи и временные файлы
+*.log
+*.tmp
+
+# IDE
+.vscode/
+.idea/
+
+# Системные файлы
+.DS_Store
+Thumbs.db
